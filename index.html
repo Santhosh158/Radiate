@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Radiate ✦ — stronger, lighter, brighter</title>
+<meta name="description" content="Your 150→115 journey: meals, recipes, workouts, steps, water, and weight." />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#6D4E8C" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Radiate" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F7F3FA; --surface:#FFFFFF; --surface-alt:#F0E8F6; --line:#E4D7EE;
+  --plum:#6D4E8C; --plum-deep:#3F2E56; --lav:#A987C6; --rose:#E39BBE; --peach:#F2B48C;
+  --text:#3F2E56; --sub:#8C7BA0; --good:#5FA88C; --warn:#D98A6A;
+  --dusk:linear-gradient(135deg,#6D4E8C 0%,#E39BBE 62%,#F2B48C 100%);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.serif{font-family:Fraunces,Georgia,serif}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+::-webkit-scrollbar{width:0;height:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* header */
+.hdr{background:var(--dusk);padding:22px 20px 26px;padding-top:calc(22px + env(safe-area-inset-top));border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hdr::after{content:"";position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hdr-row{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.hdr-brand{color:rgba(255,255,255,.85);font-size:13px;letter-spacing:2.5px;text-transform:uppercase}
+.hdr-title{color:#fff;font-size:26px;font-weight:600;margin-top:4px}
+.hdr-date{color:rgba(255,255,255,.8);font-size:13px;margin-top:2px}
+.hdr-goal{text-align:right;color:#fff}
+.hdr-goal small{font-size:12px;opacity:.85;display:block}
+.hdr-goal b{font-size:30px;font-weight:700}
+.hdr-goal span{font-size:14px;font-weight:500}
+.pbar{margin-top:18px;position:relative;z-index:1}
+.pbar-track{height:8px;background:rgba(255,255,255,.25);border-radius:999px}
+.pbar-fill{height:8px;background:#fff;border-radius:999px;transition:.6s;width:0}
+.pbar-labels{display:flex;justify-content:space-between;margin-top:6px;color:rgba(255,255,255,.85);font-size:11px}
+
+.wrap{padding:18px 16px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border-radius:24px;padding:20px;border:1px solid var(--line)}
+.card h3{font-size:18px;font-weight:600}
+.muted{color:var(--sub);font-size:12px}
+.small-note{font-size:11.5px;color:var(--sub);margin-top:8px}
+
+/* ring */
+.ring-wrap{display:flex;flex-direction:column;align-items:center}
+.ring-box{position:relative;width:168px;height:168px}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-val{font-size:34px;font-weight:700;line-height:1}
+.ring-sub{font-size:12px;color:var(--sub);margin-top:4px}
+.ring-label{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:1.5px;margin-top:2px}
+.mini-row{margin-top:14px;display:flex;gap:10px;width:100%}
+.mini{flex:1;text-align:center;background:var(--bg);border-radius:14px;padding:10px 4px}
+.mini b{font-size:18px;font-weight:700;font-family:Fraunces,serif}
+.mini small{font-size:10.5px;color:var(--sub);text-transform:uppercase;letter-spacing:.5px;display:block;margin-top:2px}
+.ring-msg{font-size:12px;color:var(--sub);margin-top:12px;text-align:center}
+
+/* counters */
+.count-row{display:flex;gap:12px}
+.counter{flex:1;background:var(--surface);border-radius:20px;padding:16px;border:1px solid var(--line)}
+.counter-head{display:flex;align-items:center;gap:7px;margin-bottom:10px;font-size:12px;font-weight:600;color:var(--sub)}
+.counter-val{font-size:26px;font-weight:700;font-family:Fraunces,serif}
+.counter-goal{font-size:11px;color:var(--sub);margin-bottom:8px}
+.counter-track{height:6px;background:var(--surface-alt);border-radius:999px;margin-bottom:10px}
+.counter-fill{height:6px;border-radius:999px;transition:.4s;width:0}
+.counter-btns{display:flex;gap:6px}
+.btn-add{flex:1;background:var(--surface-alt);color:var(--plum);border:none;border-radius:10px;padding:8px 0;font-weight:700;font-size:13px}
+.btn-set{background:var(--bg);color:var(--sub);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px}
+.set-input{width:100%;padding:7px 8px;border-radius:10px;border:1px solid var(--line);font-size:13px;background:var(--bg);outline:none}
+.btn-check{background:var(--plum);color:#fff;border:none;border-radius:10px;padding:0 12px}
+
+/* meals list */
+.meal-row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border-radius:14px}
+.meal-bar{width:6px;height:34px;border-radius:3px;flex-shrink:0}
+.meal-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meal-meta{font-size:12px;color:var(--sub)}
+.icon-btn{background:none;border:none;color:var(--sub);padding:4px;font-size:16px}
+.empty{text-align:center;padding:20px 0;color:var(--sub);font-size:14px}
+
+/* meal library cards */
+.lib-card{background:var(--surface);border-radius:18px;padding:14px 16px;border:1px solid var(--line);display:flex;align-items:center;gap:12px;transition:.3s;cursor:pointer}
+.lib-card.added{border-color:var(--good)}
+.lib-name{font-size:15px;font-weight:600}
+.lib-note{font-size:12px;color:var(--sub);margin-top:2px}
+.lib-stats{display:flex;gap:12px;margin-top:6px;align-items:center;font-size:12px;font-weight:600}
+.lib-stats .cal{color:var(--plum)} .lib-stats .pro{color:var(--rose)}
+.lib-stats .rec{color:var(--sub);font-weight:500;font-size:11.5px}
+.btn-plus{background:var(--dusk);color:#fff;border:none;border-radius:12px;width:42px;height:42px;flex-shrink:0;font-size:20px;display:flex;align-items:center;justify-content:center}
+.btn-plus.added{background:var(--good)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.pill{border:none;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--surface-alt);color:var(--sub);white-space:nowrap;transition:.2s}
+.pill.on{background:var(--plum);color:#fff}
+.custom-box{background:var(--surface-alt);border-radius:18px;padding:16px}
+.custom-box .lbl{font-size:13px;font-weight:700;color:var(--plum);margin-bottom:10px}
+.inp{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);font-size:14px;background:var(--surface);color:var(--text);outline:none}
+.custom-row{display:flex;gap:8px;margin-top:8px}
+.btn-primary-sm{background:var(--plum);color:#fff;border:none;border-radius:12px;padding:0 18px;font-weight:700}
+
+/* recipe sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(63,46,86,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--surface);border-radius:26px 26px 0 0;width:100%;max-width:560px;max-height:82vh;overflow-y:auto;padding:10px 22px calc(26px + env(safe-area-inset-bottom));animation:slideUp .28s cubic-bezier(.32,.72,.35,1)}
+@keyframes slideUp{from{transform:translateY(60px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet-handle{width:40px;height:4px;background:var(--line);border-radius:999px;margin:6px auto 14px}
+.sheet-cat{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.sheet-title{font-size:22px;margin:4px 0 2px}
+.sheet-meta{font-size:13px;color:var(--sub)}
+.sheet-close{background:var(--surface-alt);border:none;border-radius:12px;padding:8px 12px;color:var(--sub);font-size:15px}
+.sec-lbl{font-size:12px;font-weight:700;color:var(--plum);text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+.ing{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px;font-size:14px;line-height:1.45}
+.ing i{width:5px;height:5px;border-radius:50%;margin-top:7px;flex-shrink:0}
+.step{display:flex;gap:12px;margin-bottom:10px;font-size:14px;line-height:1.5}
+.step b{width:24px;height:24px;border-radius:50%;background:var(--surface-alt);color:var(--plum);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn-log{margin-top:22px;width:100%;background:var(--dusk);color:#fff;border:none;border-radius:16px;padding:15px 0;font-weight:700;font-size:15px}
+
+/* plan */
+.plan-day{background:var(--surface);border-radius:20px;padding:18px;border:1px solid var(--line)}
+.plan-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.plan-head b{font-family:Fraunces,serif;font-size:19px;font-weight:600;color:var(--plum)}
+.plan-meal{display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer}
+.plan-meal i{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.plan-meal .cat{font-size:11px;color:var(--sub);width:62px;flex-shrink:0}
+.plan-meal .nm{font-size:13.5px;flex:1;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.plan-meal .cl{font-size:12px;color:var(--sub)}
+.btn-grocery{background:var(--dusk);color:#fff;border:none;border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12.5px;background:var(--bg);padding:6px 11px;border-radius:999px;border:1px solid var(--line)}
+
+/* move */
+.wk{border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--surface)}
+.wk.today{background:var(--dusk);border-color:transparent;color:#fff}
+.wk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.wk-day{font-size:13px;font-weight:700;color:var(--plum)}
+.wk.today .wk-day{color:rgba(255,255,255,.9)}
+.wk-tag{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--surface-alt);color:var(--sub)}
+.wk.today .wk-tag{background:rgba(255,255,255,.2);color:#fff}
+.wk-title{font-family:Fraunces,serif;font-size:16px;font-weight:600}
+.wk-time{font-size:12px;color:var(--sub);margin-top:2px}
+.wk.today .wk-time{color:rgba(255,255,255,.8)}
+.wk-why{font-size:12.5px;line-height:1.55;background:var(--surface-alt);border-radius:12px;padding:10px 12px;margin:12px 0 10px}
+.wk.today .wk-why{background:rgba(255,255,255,.12);color:rgba(255,255,255,.92)}
+.wk-warm{font-size:12px;color:var(--sub);margin-bottom:10px}
+.wk.today .wk-warm{color:rgba(255,255,255,.85)}
+.ex{background:var(--bg);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.wk.today .ex{background:rgba(255,255,255,.12)}
+.ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ex-name{font-size:14px;font-weight:700}
+.ex-sets{font-size:12.5px;font-weight:600;color:var(--plum);white-space:nowrap}
+.wk.today .ex-sets{color:rgba(255,255,255,.9)}
+.ex-cue{font-size:12.5px;line-height:1.5;color:var(--sub);margin-top:4px}
+.wk.today .ex-cue{color:rgba(255,255,255,.85)}
+.ex-vid{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;font-weight:600;color:var(--plum);text-decoration:none;background:var(--surface-alt);padding:6px 11px;border-radius:999px}
+.wk.today .ex-vid{color:#fff;background:rgba(255,255,255,.18)}
+.wk-tip{font-size:11.5px;color:var(--sub);margin-top:10px}
+.wk.today .wk-tip{color:rgba(255,255,255,.75)}
+.btn-done{margin-top:12px;width:100%;background:#fff;color:var(--plum);border:none;border-radius:12px;padding:12px 0;font-weight:700;font-size:14px}
+.btn-done.done{background:rgba(255,255,255,.25);color:#fff}
+.chev{transition:.2s}
+.chev.open{transform:rotate(180deg)}
+
+/* progress */
+.stat-row{display:flex;gap:12px}
+.stat{background:var(--surface);border-radius:20px;padding:16px 14px;flex:1;border:1px solid var(--line);min-width:0}
+.stat .lbl{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:11.5px;margin-bottom:8px}
+.stat .val{font-size:22px;font-weight:700;font-family:Fraunces,serif}
+.stat .sb{font-size:11.5px;color:var(--sub);margin-top:2px}
+.undo{background:none;border:none;color:var(--sub);font-size:12px;text-decoration:underline;margin-top:8px}
+.tip-box{background:var(--surface-alt);border-radius:20px;padding:18px}
+.tip-box .t{font-family:Fraunces,serif;font-size:16px;font-weight:600;color:var(--plum);margin-bottom:8px}
+.tip-box .b{font-size:13px;line-height:1.6}
+
+/* weigh-in */
+.weigh-row{display:flex;gap:10px}
+.weigh-input{flex:1;padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:15px;background:var(--bg);color:var(--text);outline:none}
+.btn-log-sm{background:var(--dusk);color:#fff;border:none;border-radius:14px;padding:0 20px;font-weight:700;font-size:14px}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px calc(14px + env(safe-area-inset-bottom));z-index:20}
+.nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--sub);flex:1;font-size:10.5px;font-weight:600}
+.nav button.on{color:var(--plum)}
+.nav .ico{border-radius:12px;padding:5px 14px;transition:.2s;font-size:18px;line-height:1}
+.nav button.on .ico{background:var(--surface-alt)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-row">
+    <div>
+      <div class="hdr-brand">Radiate ✦</div>
+      <div class="hdr-title serif" id="hdrTitle"></div>
+      <div class="hdr-date" id="hdrDate"></div>
+    </div>
+    <div class="hdr-goal"><small>To goal</small><b id="hdrToGo">35</b><span> lb</span></div>
+  </div>
+  <div class="pbar">
+    <div class="pbar-track"><div class="pbar-fill" id="pbarFill"></div></div>
+    <div class="pbar-labels"><span id="pbarStart"></span><span id="pbarMsg"></span><span id="pbarGoal"></span></div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<nav class="nav" id="nav"></nav>
+
+<script>
+"use strict";
+/* ================= data ================= */
+const GOALS = { cal:1350, protein:125, steps:9000, water:8 };
+const PROFILE_DEFAULT = { startWeight:150, goalWeight:115, age:28, ...GOALS };
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const SI = ["l7","l8","l9","l10","d9","d10","d11","d12","d13"];
+
+const MEALS = [
+ {id:"m1",cat:"Breakfast",name:"Chocolate whey overnight oats",cal:320,p:28,note:"Prep the night before",
+  r:{ing:["1/2 cup rolled oats","1 scoop ON chocolate whey","1 tbsp chia seeds","3/4 cup unsweetened almond milk","1/2 banana, sliced","Pinch of cinnamon"],
+     steps:["Whisk whey into almond milk until smooth (no clumps).","Stir in oats, chia, and cinnamon in a jar.","Refrigerate overnight (min 4 hrs).","Top with banana slices in the morning. Eat cold."]}},
+ {id:"m7",cat:"Breakfast",name:"Vanilla protein yogurt bowl",cal:320,p:40,note:"40g protein — the morning MVP",
+  r:{ing:["3/4–1 cup nonfat Greek yogurt","1 scoop vanilla whey","Splash of milk (to blend smooth)","1/2 cup berries","2 tbsp granola (measured!)"],
+     steps:["Stir whey + splash of milk into yogurt until completely smooth — it turns into thick protein pudding.","Top with berries.","Finish with exactly 2 tbsp granola for crunch (granola is the sneaky calorie — measure it)."]}},
+ {id:"m2",cat:"Breakfast",name:"Banana protein muffins (2)",cal:260,p:18,note:"Batch of 10 · freezer-friendly",
+  r:{ing:["2 ripe bananas, mashed","1.5 cups oat flour","2 scoops chocolate or vanilla whey","1/2 cup Greek yogurt","1/4 cup maple syrup","1/4 cup almond milk","1 tsp baking powder","1/2 tsp cinnamon","Optional: 2 tbsp mini choc chips"],
+     steps:["Preheat oven to 350°F (175°C); line a muffin tin.","Mash bananas, then mix in yogurt, syrup, and milk.","Stir in oat flour, whey, baking powder, cinnamon — don't overmix.","Divide into 10 cups; sprinkle choc chips.","Bake 18–20 min until a toothpick comes out clean.","Cool fully; freeze extras — microwave 30 sec to revive."]}},
+ {id:"m3",cat:"Breakfast",name:"Greek yogurt berry bowl",cal:240,p:22,note:"2-minute breakfast",
+  r:{ing:["1 cup nonfat Greek yogurt","1/2 cup mixed berries","2 tbsp granola","1 tsp honey"],
+     steps:["Spoon yogurt into a bowl.","Top with berries, granola, and a drizzle of honey."]}},
+ {id:"m4",cat:"Breakfast",name:"Whipped cottage cheese toast",cal:280,p:24,note:"Savory or sweet",
+  r:{ing:["3/4 cup low-fat cottage cheese","1 slice sourdough","Savory: cherry tomatoes, everything bagel seasoning","Sweet: sliced strawberries + honey"],
+     steps:["Blend cottage cheese 20–30 sec until whipped and creamy.","Toast sourdough until golden.","Spread thick; top savory or sweet."]}},
+ {id:"m5",cat:"Breakfast",name:"PB chocolate protein shake",cal:300,p:32,note:"60-second breakfast",
+  r:{ing:["1 scoop ON chocolate whey","2 tbsp PB2 (powdered peanut butter)","1/2 frozen banana","1 cup unsweetened almond milk","4–5 ice cubes"],
+     steps:["Blend everything 30–45 sec until thick and smooth.","Add a splash more milk if too thick."]}},
+ {id:"m6",cat:"Breakfast",name:"Blueberry protein pancakes",cal:340,p:26,note:"Weekend treat",
+  r:{ing:["1/2 cup oat flour","1 scoop vanilla whey","1/2 cup Greek yogurt","1/3 cup almond milk","1/2 tsp baking powder","1/3 cup blueberries","Cooking spray","1 tsp maple syrup to serve"],
+     steps:["Whisk all batter ingredients until just combined; fold in blueberries.","Heat nonstick pan on medium; spray lightly.","Pour small pancakes; cook 2 min until bubbles form, flip, 1–2 min more.","Serve with a light drizzle of syrup."]}},
+
+ {id:"l1",cat:"Lunch",name:"Creamy lemon chicken pasta",cal:450,p:40,note:"Lentil pasta · light cream",
+  r:{ing:["2 oz lentil/chickpea pasta (dry)","4 oz chicken breast, cubed","1/3 cup low-fat cottage cheese","2 tbsp grated parmesan","1 garlic clove, minced","Juice + zest of 1/2 lemon","1 cup baby spinach","Salt, pepper, chili flakes"],
+     steps:["Boil pasta per package; reserve 1/4 cup pasta water.","Season and sear chicken in a nonstick pan until cooked through (165°F).","Blend cottage cheese + parmesan + lemon + garlic until silky.","Toss pasta, chicken, sauce, spinach over low heat; loosen with pasta water.","Finish with zest and chili flakes."]}},
+ {id:"l2",cat:"Lunch",name:"Grilled chicken Caesar (light)",cal:380,p:38,note:"Yogurt-based dressing",
+  r:{ing:["4 oz grilled chicken breast, sliced","3 cups romaine, chopped","Dressing: 3 tbsp Greek yogurt, 1 tsp dijon, 1 tsp lemon juice, 1 tbsp parmesan, 1 small garlic clove, splash of water","1 tbsp extra parmesan","1/2 cup croutons"],
+     steps:["Whisk all dressing ingredients; thin with water to pourable.","Toss romaine with dressing.","Top with warm chicken, croutons, parmesan."]}},
+ {id:"l3",cat:"Lunch",name:"Chickpea & feta salad",cal:360,p:18,note:"No-cook · 10 min",
+  r:{ing:["1 cup chickpeas, cooked & rinsed","1/2 cucumber, diced","1/2 cup cherry tomatoes, halved","2 tbsp feta, crumbled","1 tbsp olive oil + juice of 1/2 lemon","Fresh mint or parsley, salt, pepper"],
+     steps:["Combine chickpeas and veg in a bowl.","Dress with oil, lemon, salt, pepper.","Top with feta and herbs. Sits well for meal prep."]}},
+ {id:"l4",cat:"Lunch",name:"Turkey & hummus wrap",cal:400,p:32,note:"5-minute assembly",
+  r:{ing:["1 whole-wheat tortilla","4 oz sliced turkey breast","2 tbsp hummus","Handful of spinach","Sliced cucumber + bell pepper","Squeeze of lemon, black pepper"],
+     steps:["Spread hummus over tortilla.","Layer turkey, spinach, veg; season.","Roll tightly, slice in half."]}},
+ {id:"l5",cat:"Lunch",name:"Teriyaki salmon rice bowl",cal:470,p:34,note:"Fresh salmon only",
+  r:{ing:["4 oz fresh salmon fillet","1/2 cup cooked jasmine rice","1/2 cup shelled edamame","1 tbsp light teriyaki sauce","Shredded carrot + cucumber","Sesame seeds, scallion"],
+     steps:["Pat salmon dry; pan-sear skin-side down 4 min, flip 2–3 min.","Glaze with teriyaki in the last minute.","Build bowl: rice, edamame, veg, salmon.","Top with sesame and scallion."]}},
+ {id:"l6",cat:"Lunch",name:"Cottage cheese & chicken power bowl",cal:350,p:42,note:"Highest-protein lunch",
+  r:{ing:["3/4 cup low-fat cottage cheese","3 oz shredded rotisserie-style chicken (skinless)","Cherry tomatoes, cucumber","Everything bagel seasoning","Drizzle of olive oil, cracked pepper"],
+     steps:["Layer cottage cheese as the base.","Top with chicken and veg.","Season generously; drizzle oil."]}},
+ {id:"l7",cat:"Lunch",name:"Pesarattu (moong dal dosa) + tomato chutney",cal:380,p:22,note:"South Indian · makes 3 dosas",
+  r:{ing:["1 cup whole green moong dal (soaked 5–6 hrs)","1 inch ginger","1 green chili","1/2 tsp cumin","Salt","Chutney: 2 tomatoes, 2 tbsp chana dal, dried red chili, curry leaves, 1 tsp oil"],
+     steps:["Blend soaked moong with ginger, chili, cumin, salt, and a little water to a pourable batter (no fermenting needed).","For chutney: sauté chana dal + chili + tomatoes until soft, blend; temper with curry leaves.","Heat tawa/nonstick on medium-high; spread a ladle of batter thin.","Drizzle a few drops of oil; cook until edges lift and base is golden, fold.","Serve 3 dosas with chutney."]}},
+ {id:"l8",cat:"Lunch",name:"Paruppu usili + rice",cal:400,p:24,note:"Tamil classic · protein-packed",
+  r:{ing:["1/2 cup toor dal + 2 tbsp chana dal (soaked 1 hr)","2 dried red chilies","2 cups green beans, finely chopped","1/2 tsp mustard seeds","Curry leaves, pinch of hing","2 tsp oil, salt","3/4 cup cooked rice"],
+     steps:["Grind soaked dals + chilies + salt coarsely with minimal water.","Steam the dal crumble 10 min (idli plate or microwave 3–4 min), then break it up.","Temper mustard seeds, hing, curry leaves in oil; add beans, cook 5 min.","Add crumbled dal; roast 6–8 min on medium until dry and toasty.","Serve over rice. (Also great with rasam.)"]}},
+ {id:"l9",cat:"Lunch",name:"Chettinad chicken + small rice",cal:450,p:38,note:"Bold & spicy",
+  r:{ing:["5 oz chicken breast, cubed","1/2 onion + 1 tomato, chopped","1 tsp ginger-garlic paste","Spices: 1 tsp coriander, 1/2 tsp fennel, 1/2 tsp black pepper, 1/4 tsp turmeric, 1/2 tsp red chili powder","Curry leaves","2 tsp oil","1/2 cup cooked rice"],
+     steps:["Dry-toast the spices 30 sec, grind (or use pre-ground).","Sauté onion + curry leaves in oil until golden; add ginger-garlic.","Add tomato + spices; cook to a thick masala.","Add chicken; cover and simmer 10–12 min with a splash of water.","Reduce until the masala coats the chicken. Serve with rice."]}},
+ {id:"l10",cat:"Lunch",name:"Curd rice + chana sundal",cal:380,p:20,note:"Cooling combo",
+  r:{ing:["1/2 cup cooked rice, slightly mashed","3/4 cup nonfat Greek yogurt (or curd)","Tempering: mustard seeds, urad dal, ginger, curry leaves, 1 tsp oil","Pomegranate or grated carrot","Sundal: 3/4 cup boiled chana, mustard seeds, 1 tbsp coconut, green chili, lemon"],
+     steps:["Mix warm rice with yogurt, salt, and a splash of milk if needed.","Temper mustard, urad dal, ginger, curry leaves; pour over rice.","For sundal: temper mustard + chili, toss in chana, coconut, lemon, salt.","Serve curd rice topped with carrot/pomegranate, sundal on the side."]}},
+
+ {id:"d1",cat:"Dinner",name:"Baked lemon-herb salmon + roasted veg",cal:420,p:38,note:"One-pan · 25 min",
+  r:{ing:["5 oz fresh salmon fillet","2 cups broccoli florets","1 tbsp olive oil (split)","1/2 lemon (juice + slices)","1 tsp Italian herbs, garlic powder, salt, pepper"],
+     steps:["Preheat oven 400°F (200°C).","Toss broccoli with half the oil, salt; spread on sheet pan.","Rub salmon with remaining oil, herbs, garlic; place on the same pan with lemon slices on top.","Bake 12–14 min until salmon flakes.","Squeeze fresh lemon before serving."]}},
+ {id:"d2",cat:"Dinner",name:"Blackened mahi mahi tacos",cal:440,p:36,note:"Taco night, upgraded",
+  r:{ing:["5 oz mahi mahi fillet","Blackening rub: paprika, garlic powder, oregano, cayenne, salt","3 corn tortillas","1 cup cabbage slaw (cabbage + lime + pinch of salt)","Crema: 2 tbsp Greek yogurt + lime + hot sauce","Cilantro, lime wedges"],
+     steps:["Pat fish dry; coat generously with rub.","Sear in a hot pan with 1 tsp oil, 3 min/side; flake into chunks.","Warm tortillas; mix crema.","Assemble: slaw, fish, crema, cilantro, lime."]}},
+ {id:"d3",cat:"Dinner",name:"Garlic butter mahi mahi + quinoa",cal:430,p:40,note:"15-minute dinner",
+  r:{ing:["5 oz mahi mahi fillet","1 tbsp butter","2 garlic cloves, minced","1/2 cup cooked quinoa","Steamed green beans or zucchini","Lemon, parsley, salt, pepper"],
+     steps:["Season fish; sear in a hot pan 3–4 min per side.","Lower heat; add butter + garlic, spoon over fish 1 min.","Serve over quinoa with veg; finish with lemon + parsley."]}},
+ {id:"d4",cat:"Dinner",name:"High-protein chicken alfredo",cal:480,p:42,note:"Cottage-cheese alfredo",
+  r:{ing:["2 oz lentil pasta (dry)","4 oz chicken breast, sliced","Sauce: 1/2 cup cottage cheese, 2 tbsp parmesan, 1 garlic clove, splash of milk","Salt, pepper, nutmeg pinch, parsley"],
+     steps:["Cook pasta; reserve some water.","Sear seasoned chicken until done.","Blend sauce ingredients until completely smooth.","Combine everything over low heat 1–2 min (don't boil the sauce).","Loosen with pasta water; top with parsley."]}},
+ {id:"d5",cat:"Dinner",name:"Sesame tofu stir-fry",cal:380,p:24,note:"Meatless & satisfying",
+  r:{ing:["6 oz firm tofu, pressed + cubed","2 cups stir-fry veg (peppers, broccoli, snap peas)","Sauce: 1 tbsp soy sauce, 1 tsp sesame oil, 1 tsp honey, garlic, ginger, 1 tsp cornstarch + water","1/2 cup cooked brown rice","Sesame seeds"],
+     steps:["Pan-fry tofu in a little oil until golden on all sides; set aside.","Stir-fry veg 3–4 min, keeping crunch.","Add sauce; simmer until glossy, return tofu.","Serve over rice with sesame seeds."]}},
+ {id:"d6",cat:"Dinner",name:"Lemon garlic shrimp pasta",cal:460,p:38,note:"Restaurant-style, light",
+  r:{ing:["2 oz lentil pasta (dry)","5 oz raw shrimp, peeled","2 garlic cloves, 1 tbsp olive oil","Juice + zest of 1/2 lemon","Chili flakes, parsley","2 tbsp parmesan"],
+     steps:["Cook pasta; reserve water.","Sauté garlic in oil 30 sec; add shrimp, cook 1–2 min/side until pink.","Toss with pasta, lemon, chili, splash of pasta water.","Finish with zest, parsley, parmesan."]}},
+ {id:"d7",cat:"Dinner",name:"Chicken fajita bowl",cal:420,p:40,note:"Meal-prep hero",
+  r:{ing:["4 oz chicken breast, sliced","1 bell pepper + 1/2 onion, sliced","Fajita seasoning (chili powder, cumin, paprika, garlic)","1/3 cup black beans","1/3 cup rice","Salsa, 2 tbsp Greek yogurt, cilantro, lime"],
+     steps:["Toss chicken + veg with seasoning and 1 tsp oil.","Sear on high heat until chicken is cooked and veg is charred at edges.","Bowl it: rice, beans, fajita mix.","Top with salsa, yogurt (sour-cream stand-in), cilantro, lime."]}},
+ {id:"d8",cat:"Dinner",name:"Lentil bolognese",cal:400,p:22,note:"Cozy & meat-free",
+  r:{ing:["1/2 cup cooked brown lentils","3/4 cup marinara","1/4 onion + 1 garlic clove, minced","2 oz lentil pasta (dry)","Italian herbs, chili flakes","2 tbsp parmesan"],
+     steps:["Sauté onion + garlic; add marinara, lentils, herbs.","Simmer 8–10 min until thick.","Toss with cooked pasta; top with parmesan."]}},
+ {id:"d9",cat:"Dinner",name:"Kerala-style salmon curry + rice",cal:450,p:36,note:"Meen curry, mild-smell salmon",
+  r:{ing:["5 oz fresh salmon, large chunks","1/2 onion, sliced + 1 tomato","1 tsp ginger-garlic paste","1/2 tsp turmeric, 1 tsp Kashmiri chili, 1 tsp coriander powder","1/3 cup light coconut milk","Curry leaves, 1 tsp coconut oil","Tamarind (small marble, soaked) or 1 tsp lemon","1/2 cup cooked rice"],
+     steps:["Sauté curry leaves + onion in coconut oil until soft; add ginger-garlic.","Add tomato + spices; cook 3–4 min to a thick base.","Pour in coconut milk + 1/3 cup water + tamarind; simmer 3 min.","Slide in salmon; gently simmer 6–7 min (don't stir hard — keep chunks whole).","Rest 10 min before serving over rice — the curry deepens."]}},
+ {id:"d10",cat:"Dinner",name:"Pepper chicken fry + rasam",cal:430,p:40,note:"Warming & high protein",
+  r:{ing:["5 oz chicken breast, cubed","1.5 tsp coarsely crushed black pepper","1/2 onion, curry leaves, 1 tsp ginger-garlic","1/2 tsp fennel, turmeric pinch, 2 tsp oil","Rasam: 1 tomato, 1 cup tamarind water, 1.5 tsp rasam powder, mustard seeds, hing, cilantro","1/2 cup cooked rice"],
+     steps:["Sauté onion + curry leaves; add ginger-garlic, then chicken + turmeric.","Cover-cook 8 min; uncover, add pepper + fennel, fry until dry and glossy.","Rasam: simmer crushed tomato + tamarind water + rasam powder 8 min; temper mustard + hing; finish with cilantro.","Serve chicken with rasam and rice."]}},
+ {id:"d11",cat:"Dinner",name:"Adai (mixed lentil dosa) + mint chutney",cal:420,p:24,note:"Protein dosa · makes 3",
+  r:{ing:["1/3 cup each: toor dal, chana dal, moong dal + 1/3 cup rice (soaked 3–4 hrs)","2 dried red chilies, 1 inch ginger","Pinch of hing, curry leaves, salt","Chutney: mint + cilantro + green chili + 2 tbsp Greek yogurt + lemon"],
+     steps:["Grind soaked dals + rice + chilies + ginger to a coarse, thick batter (no fermentation needed).","Stir in hing, chopped curry leaves, salt.","Spread thick-ish dosas on a hot tawa; drizzle a few drops of oil.","Cook 2–3 min per side until crisp-edged and golden.","Blend chutney ingredients; serve alongside."]}},
+ {id:"d12",cat:"Dinner",name:"Mahi pollichathu-style (foil-baked)",cal:410,p:38,note:"Kerala banana-leaf style, foil hack",
+  r:{ing:["5 oz mahi mahi fillet","Marinade: turmeric, chili powder, lemon, salt","Masala: 1/2 onion, 1 tomato, ginger-garlic, curry leaves, 1/4 tsp garam masala, 2 tsp coconut oil","Foil (or banana leaf if you find one)","1/2 cup cooked rice or quinoa"],
+     steps:["Marinate fish 15 min; sear 1 min per side, remove.","Cook the masala in the same pan until thick and jammy.","Lay fish on foil, blanket with masala, seal the parcel.","Bake 375°F (190°C) 12 min or pan-steam the parcel 10 min.","Open at the table — best aroma-to-mess ratio. Serve with rice."]}},
+ {id:"d13",cat:"Dinner",name:"Air-fryer chicken 65 + lemon quinoa",cal:440,p:42,note:"Crispy without deep-frying",
+  r:{ing:["5 oz chicken breast, bite-size","Marinade: 3 tbsp Greek yogurt, 1 tsp ginger-garlic, 1 tsp Kashmiri chili, 1/2 tsp garam masala, 1/2 tsp pepper, lemon, salt, 1 tbsp rice flour","Curry leaves","1/2 cup cooked quinoa + lemon + turmeric + mustard-seed tempering"],
+     steps:["Marinate chicken 30 min (or overnight).","Air-fry 390°F (198°C) 12–14 min, shaking halfway; toss in crisped curry leaves.","(No air fryer? Bake 425°F on a rack ~15 min.)","Lemon quinoa: temper mustard seeds + turmeric, toss with quinoa + lemon.","Plate together with lemon wedges."]}},
+
+ {id:"s1",cat:"Snack",name:"Chocolate whey shake",cal:150,p:25,note:"1 scoop + water/milk",
+  r:{ing:["1 scoop ON chocolate whey","1 cup cold water or unsweetened almond milk","Ice"],steps:["Shake or blend until smooth."]}},
+ {id:"s2",cat:"Snack",name:"Greek yogurt + honey",cal:150,p:15,note:"",
+  r:{ing:["3/4 cup nonfat Greek yogurt","1 tsp honey","Cinnamon"],steps:["Stir and enjoy. Add berries if you have the calories."]}},
+ {id:"s3",cat:"Snack",name:"Protein muffin (1)",cal:130,p:9,note:"From your batch",
+  r:{ing:["1 banana protein muffin (see Breakfast recipe)"],steps:["Microwave a frozen one for 30 sec — tastes fresh-baked."]}},
+ {id:"s4",cat:"Snack",name:"Apple + peanut butter",cal:200,p:7,note:"",
+  r:{ing:["1 apple, sliced","1 tbsp peanut butter"],steps:["Slice, dip, done."]}},
+ {id:"s5",cat:"Snack",name:"Cottage cheese + berries",cal:140,p:14,note:"",
+  r:{ing:["1/2 cup low-fat cottage cheese","1/2 cup berries"],steps:["Combine. A pinch of cinnamon is lovely."]}},
+ {id:"s6",cat:"Snack",name:"Masala edamame (1 cup)",cal:140,p:12,note:"Chaat-style twist",
+  r:{ing:["1 cup frozen edamame in pods","Chaat masala, lemon, pinch of chili powder"],steps:["Boil/steam edamame 4 min.","Toss with chaat masala + lemon while hot."]}},
+ {id:"s7",cat:"Snack",name:"Rice cakes + turkey",cal:160,p:14,note:"",
+  r:{ing:["2 rice cakes","3 oz sliced turkey","Mustard or hummus smear"],steps:["Stack and eat."]}},
+ {id:"s8",cat:"Snack",name:"Dark chocolate + almonds",cal:170,p:5,note:"The sanity snack",
+  r:{ing:["2 squares dark chocolate (70%+)","10 almonds"],steps:["Savor slowly — this is the treat that keeps the plan sustainable."]}},
+];
+
+const PLAN = [
+ {day:"Mon",ids:["m1","l2","s1","d1"]},
+ {day:"Tue",ids:["m7","l9","s5","d2"]},
+ {day:"Wed",ids:["m5","l6","s3","d11"]},
+ {day:"Thu",ids:["m4","l7","s6","d7"]},
+ {day:"Fri",ids:["m6","l5","s2","d10"]},
+ {day:"Sat",ids:["m2","l3","s1","d9"]},
+ {day:"Sun",ids:["m1","l8","s7","d13"]},
+];
+
+const WORKOUTS = [
+ {day:"Mon",title:"Full-body strength A",tag:"Strength",time:"~45 min",
+  why:"Compound lifts preserve your muscle while the scale drops — this is what keeps you 'toned' instead of just smaller.",
+  warmup:"5 min brisk treadmill walk + arm circles + 10 bodyweight squats",
+  ex:[
+   {name:"Goblet squat",sets:"3 × 10",cue:"Hold a dumbbell at your chest, sit between your heels, chest tall. Go as deep as comfortable.",q:"goblet squat form for beginners"},
+   {name:"Dumbbell bench press",sets:"3 × 10",cue:"Wrists stacked over elbows, lower slow, press up without locking hard.",q:"dumbbell bench press form women beginner"},
+   {name:"One-arm dumbbell row",sets:"3 × 10 / side",cue:"Flat back, pull the elbow to your hip pocket, squeeze the shoulder blade.",q:"one arm dumbbell row proper form"},
+   {name:"Glute bridge",sets:"3 × 12",cue:"Drive through heels, squeeze glutes hard at the top for 1 sec.",q:"glute bridge exercise form"},
+   {name:"Plank",sets:"3 × 30 sec",cue:"Straight line ear-to-ankle; brace like someone's about to poke your stomach.",q:"plank form common mistakes"},
+  ]},
+ {day:"Tue",title:"Zone-2 cardio + walk",tag:"Cardio",time:"25–30 min + steps",
+  why:"Easy 'conversation-pace' cardio burns fat without spiking hunger the way intense cardio can.",
+  warmup:"Start slow for 3 min, then settle in",
+  ex:[
+   {name:"Incline treadmill walk or cycle",sets:"25–30 min",cue:"Pace where you can talk but not sing (about 6–7/10 effort). Incline 5–8% at 2.8–3.2 mph works great.",q:"zone 2 cardio incline walking benefits"},
+   {name:"Daily steps",sets:"hit 9,000",cue:"Walk Shadow, take calls walking, park farther. Steps are your biggest silent burner.",q:"10000 steps a day weight loss"},
+  ]},
+ {day:"Wed",title:"Full-body strength B",tag:"Strength",time:"~45 min",
+  why:"Hitting each muscle 2–3×/week is the sweet spot for keeping (even building) muscle in a deficit.",
+  warmup:"5 min bike + hip hinges with a light bar or dowel",
+  ex:[
+   {name:"Dumbbell Romanian deadlift",sets:"3 × 10",cue:"Soft knees, push hips back, dumbbells slide down your thighs. Feel the hamstring stretch, stand tall.",q:"dumbbell romanian deadlift form women"},
+   {name:"Lat pulldown",sets:"3 × 10",cue:"Pull the bar to your collarbone, elbows down and back, no leaning way back.",q:"lat pulldown proper form"},
+   {name:"Split squat",sets:"3 × 8 / side",cue:"Long stance, drop the back knee straight down. Hold dumbbells when bodyweight gets easy.",q:"split squat form beginner"},
+   {name:"Dumbbell shoulder press",sets:"3 × 10",cue:"Seated, press up and slightly in; don't shrug your shoulders to your ears.",q:"seated dumbbell shoulder press form"},
+   {name:"Deadbug",sets:"3 × 10 / side",cue:"Lower back glued to the floor; slow opposite arm-leg reaches.",q:"dead bug exercise proper form"},
+  ]},
+ {day:"Thu",title:"Yoga + easy steps",tag:"Recovery",time:"30 min flow",
+  why:"Active recovery keeps you moving without adding fatigue — and protects the habit streak.",
+  warmup:"None needed — the flow is the warmup",
+  ex:[
+   {name:"Yoga flow",sets:"30 min",cue:"Any vinyasa or 'yoga for weight loss' flow you enjoy. Your regular practice counts perfectly.",q:"30 minute vinyasa yoga flow intermediate"},
+   {name:"Easy walking",sets:"toward 9,000 steps",cue:"Golden hour walk with Shadow = steps + a training rep for him.",q:""},
+  ]},
+ {day:"Fri",title:"Full-body strength C",tag:"Strength",time:"~45 min",
+  why:"Third strength hit of the week — glute and back focused, the muscles that change your shape most.",
+  warmup:"5 min row or walk + glute bridges × 15",
+  ex:[
+   {name:"Hip thrust",sets:"3 × 10",cue:"Shoulders on a bench, bar or dumbbell on hips, squeeze to a full lockout, chin tucked.",q:"hip thrust setup form beginner"},
+   {name:"Incline dumbbell press",sets:"3 × 10",cue:"Bench at ~30°, press up and together.",q:"incline dumbbell press form"},
+   {name:"Seated cable row",sets:"3 × 10",cue:"Chest up, pull to your belly button, control the return.",q:"seated cable row proper form"},
+   {name:"Leg curl (machine)",sets:"3 × 12",cue:"Slow on the way back — that's where the magic is.",q:"lying leg curl form"},
+   {name:"Farmer carry",sets:"3 × 40 steps",cue:"Heavy dumbbells, walk tall like you're balancing a book on your head.",q:"farmer carry exercise benefits form"},
+  ]},
+ {day:"Sat",title:"Cardio intervals",tag:"Cardio",time:"~20 min + optional yoga",
+  why:"One short interval session a week boosts fitness and calorie burn without wrecking recovery.",
+  warmup:"5 min easy pace",
+  ex:[
+   {name:"Intervals (bike/treadmill/rower)",sets:"8 × (1 min hard / 1.5 min easy)",cue:"'Hard' = 8/10, you could not chat. Build up — start with 5 rounds if new.",q:"beginner hiit cardio intervals treadmill"},
+   {name:"Optional yin yoga",sets:"20–30 min",cue:"Evening wind-down, helps sleep — and sleep helps fat loss.",q:"yin yoga for recovery 30 minutes"},
+  ]},
+ {day:"Sun",title:"Rest / mobility",tag:"Rest",time:"Easy day",
+  why:"Muscle is built and repaired on rest days. Skipping rest stalls progress.",
+  warmup:"—",
+  ex:[
+   {name:"Gentle stretch or walk",sets:"your call",cue:"Hit your step goal casually. Meal-prep muffins + Sunday grocery run day.",q:"full body stretching routine 15 minutes"},
+  ]},
+];
+
+const GROCERY = {
+ "Proteins":["Fresh salmon fillets (2–3)","Mahi mahi fillets (2–3)","Chicken breast (2.5 lb)","Sliced turkey breast","Raw shrimp (1 lb)","Firm tofu","ON Gold Standard Whey (choc + vanilla)"],
+ "Dals & legumes":["Toor dal","Chana dal","Whole green moong dal","Chickpeas","Black beans","Brown lentils"],
+ "Dairy & chilled":["Nonfat Greek yogurt (big tub)","Low-fat cottage cheese","Feta","Parmesan","Unsweet almond milk","Light coconut milk"],
+ "Produce":["Broccoli","Green beans","Bell peppers","Romaine","Cucumber","Tomatoes","Onions","Ginger + garlic","Curry leaves","Cilantro + mint","Lemons + limes","Berries","Bananas","Apples"],
+ "Pantry":["Lentil/chickpea pasta","Jasmine + brown rice","Quinoa","Rolled oats + oat flour","Rice flour","Hummus","Marinara","PB2 / peanut butter","Olive + coconut oil","Tamarind","Spices: turmeric, Kashmiri chili, coriander, cumin, fennel, black pepper, garam masala, rasam powder, chaat masala, mustard seeds, hing"],
+ "Frozen":["Edamame","Frozen berries","Stir-fry veg mix"],
+ "Extras":["Corn + whole-wheat tortillas","Sourdough","Rice cakes","Granola","Dark chocolate","Chia seeds","Honey + maple syrup"],
+};
+
+/* ================= state & storage ================= */
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+};
+const load = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { console.error(e); } };
+
+const DATE = todayStr();
+let profile = load("radiate:profile", PROFILE_DEFAULT);
+let day = load("radiate:day:" + DATE, { meals:[], steps:0, water:0, workoutDone:false });
+let weights = load("radiate:weights", []);
+let tab = "today";
+let mealCat = "Breakfast";
+let groceryOpen = false;
+let openWorkout = new Date().toLocaleDateString(undefined,{weekday:"short"});
+let editingCounter = null;
+
+const saveDay = () => save("radiate:day:" + DATE, day);
+const saveWeights = () => save("radiate:weights", weights);
+
+const catColor = c => ({Breakfast:"var(--peach)",Lunch:"var(--rose)",Dinner:"var(--plum)",Snack:"var(--lav)"}[c] || "var(--lav)");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const flag = id => SI.includes(id) ? "🇮🇳 " : "";
+
+/* ================= header ================= */
+function renderHeader() {
+  const consumed = day.meals.reduce((a,m)=>a+m.cal,0);
+  const cur = weights.length ? weights[weights.length-1].weight : profile.startWeight;
+  const lost = profile.startWeight - cur;
+  const toGo = Math.max(cur - profile.goalWeight, 0);
+  const pct = Math.min(Math.max(lost/(profile.startWeight-profile.goalWeight),0),1);
+  const h = new Date().getHours();
+  const titles = {today: h<12 ? "Good morning, radiant one" : h<17 ? "Good afternoon" : "Good evening",
+    meals:"Meals & recipes", plan:"This week's plan", move:"Movement", progress:"Your progress"};
+  document.getElementById("hdrTitle").textContent = titles[tab];
+  document.getElementById("hdrDate").textContent = new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  document.getElementById("hdrToGo").textContent = toGo.toFixed(0);
+  document.getElementById("pbarFill").style.width = (pct*100)+"%";
+  document.getElementById("pbarStart").textContent = profile.startWeight + " lb";
+  document.getElementById("pbarGoal").textContent = profile.goalWeight + " lb";
+  document.getElementById("pbarMsg").textContent = lost > 0 ? lost.toFixed(1) + " lb down — keep glowing" : "day one energy";
+}
+
+/* ================= tabs ================= */
+function renderToday() {
+  const consumed = day.meals.reduce((a,m)=>a+m.cal,0);
+  const protein = day.meals.reduce((a,m)=>a+m.p,0);
+  const remaining = profile.cal - consumed;
+  const cur = weights.length ? weights[weights.length-1].weight : profile.startWeight;
+  const size=168, stroke=14, r=(size-stroke)/2, circ=2*Math.PI*r;
+  const pct = Math.min(consumed/profile.cal,1), off = circ*(1-pct), over = consumed > profile.cal;
+
+  const mealsHtml = day.meals.length === 0
+    ? '<div class="empty">✨<br>Nothing yet — tap <b style="color:var(--plum)">Meals</b> to browse recipes &amp; log.</div>'
+    : day.meals.map(m => `
+      <div class="meal-row">
+        <div class="meal-bar" style="background:${catColor(m.cat)}"></div>
+        <div style="flex:1;min-width:0;cursor:pointer" onclick="openRecipeById('${m.id}')">
+          <div class="meal-name">${esc(m.name)}</div>
+          <div class="meal-meta">${m.cat} · ${m.cal} kcal · ${m.p}g protein</div>
+        </div>
+        <button class="icon-btn" onclick="removeMeal(${m.uid})">🗑</button>
+      </div>`).join("");
+
+  return `
+  <div class="card ring-wrap">
+    <div class="ring-box">
+      <svg width="${size}" height="${size}" style="transform:rotate(-90deg)">
+        <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-alt)" stroke-width="${stroke}"/>
+        <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${over?'var(--warn)':'var(--plum)'}"/>
+          <stop offset="100%" stop-color="${over?'var(--warn)':'var(--rose)'}"/>
+        </linearGradient></defs>
+        <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="url(#rg)" stroke-width="${stroke}"
+          stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}" style="transition:stroke-dashoffset .6s"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-val serif">${consumed}</div>
+        <div class="ring-sub">of ${profile.cal} kcal</div>
+        <div class="ring-label">calories</div>
+      </div>
+    </div>
+    <div class="mini-row">
+      <div class="mini"><b style="color:var(--good)">${remaining>0?remaining:0}</b><small>Remaining</small></div>
+      <div class="mini"><b style="color:${protein>=profile.protein?'var(--good)':'var(--plum)'}">${protein}g</b><small>Protein / ${profile.protein}g</small></div>
+      <div class="mini"><b style="color:var(--lav)">${day.meals.length}</b><small>Meals</small></div>
+    </div>
+    <div class="ring-msg">${remaining<0 ? Math.abs(remaining)+" kcal over — an easy walk evens it out." : remaining+" kcal left. Protein first, always."}</div>
+  </div>
+
+  <div class="count-row">
+    ${counterHtml("steps","👟","Steps",day.steps,profile.steps,"","+500","var(--plum)")}
+    ${counterHtml("water","💧","Water",day.water,profile.water,"glasses","+1","var(--lav)")}
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 class="serif">Today's meals</h3>
+      <span class="muted">${consumed} kcal · ${protein}g P</span>
+    </div>
+    ${mealsHtml}
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 class="serif">Weigh-in</h3>
+      <span style="font-size:13px;color:var(--sub)">Current · <b style="color:var(--plum)">${cur} lb</b></span>
+    </div>
+    <div class="weigh-row">
+      <input class="weigh-input" id="weighInput" inputmode="decimal" placeholder="Today's weight (lb)"/>
+      <button class="btn-log-sm" onclick="logWeight()">Log</button>
+    </div>
+    <div class="small-note">First thing in the morning, after the bathroom. Daily swings of 1–3 lb are water — trust the weekly trend.</div>
+  </div>`;
+}
+
+function counterHtml(key, icon, label, value, goal, unit, step, tint) {
+  const pct = Math.min(value/goal,1)*100;
+  const controls = editingCounter === key
+    ? `<div class="counter-btns">
+        <input class="set-input" id="setInput-${key}" inputmode="numeric" placeholder="set"/>
+        <button class="btn-check" onclick="setCounter('${key}')">✓</button>
+       </div>`
+    : `<div class="counter-btns">
+        <button class="btn-add" onclick="bumpCounter('${key}')">${step}</button>
+        <button class="btn-set" onclick="editCounter('${key}')">Set</button>
+       </div>`;
+  return `
+  <div class="counter">
+    <div class="counter-head"><span>${icon}</span><span>${label}</span></div>
+    <div class="counter-val">${value.toLocaleString()}</div>
+    <div class="counter-goal">of ${goal.toLocaleString()} ${unit}</div>
+    <div class="counter-track"><div class="counter-fill" style="width:${pct}%;background:${tint}"></div></div>
+    ${controls}
+  </div>`;
+}
+
+function renderMeals() {
+  const cats = ["Breakfast","Lunch","Dinner","Snack"];
+  const list = MEALS.filter(m => m.cat === mealCat);
+  return `
+  <div class="muted" style="font-size:12.5px">Tap a card for the <b style="color:var(--plum)">full recipe</b> · tap <b style="color:var(--plum)">+</b> to log instantly. 🇮🇳 = South Indian.</div>
+  <div class="pills">${cats.map(c => `<button class="pill ${c===mealCat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join("")}</div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    ${list.map(m => `
+    <div class="lib-card" id="lib-${m.id}" onclick="openRecipeById('${m.id}')">
+      <div style="flex:1;min-width:0">
+        <div class="lib-name">${flag(m.id)}${esc(m.name)}</div>
+        ${m.note ? `<div class="lib-note">${esc(m.note)}</div>` : ""}
+        <div class="lib-stats">
+          <span class="cal">🔥 ${m.cal} kcal</span>
+          <span class="pro">🥩 ${m.p}g</span>
+          <span class="rec">📖 recipe</span>
+        </div>
+      </div>
+      <button class="btn-plus" id="plus-${m.id}" onclick="event.stopPropagation();quickAdd('${m.id}')">+</button>
+    </div>`).join("")}
+  </div>
+  <div class="custom-box">
+    <div class="lbl">Add your own (${mealCat})</div>
+    <input class="inp" id="cName" placeholder="Meal name"/>
+    <div class="custom-row">
+      <input class="inp" id="cCal" inputmode="numeric" placeholder="kcal"/>
+      <input class="inp" id="cP" inputmode="numeric" placeholder="protein g"/>
+      <button class="btn-primary-sm" onclick="addCustom()">Add</button>
+    </div>
+  </div>`;
+}
+
+function renderPlan() {
+  const daysHtml = PLAN.map(d => {
+    const meals = d.ids.map(id => MEALS.find(m => m.id === id));
+    const cal = meals.reduce((a,m)=>a+m.cal,0), p = meals.reduce((a,m)=>a+m.p,0);
+    return `
+    <div class="plan-day">
+      <div class="plan-head"><b>${d.day}</b><span class="muted">${cal} kcal · ${p}g protein</span></div>
+      ${meals.map(m => `
+      <div class="plan-meal" onclick="openRecipeById('${m.id}')">
+        <i style="background:${catColor(m.cat)}"></i>
+        <span class="cat">${m.cat}</span>
+        <span class="nm">${flag(m.id)}${esc(m.name)}</span>
+        <span class="cl">${m.cal}</span>
+      </div>`).join("")}
+    </div>`;
+  }).join("");
+
+  const groceryHtml = !groceryOpen ? "" : `
+  <div class="card" style="border-radius:20px;padding:18px">
+    ${Object.entries(GROCERY).map(([sec, items]) => `
+    <div style="margin-bottom:16px">
+      <div class="sec-lbl" style="margin-top:0">${sec}</div>
+      <div class="chips">${items.map(i => `<span class="chip">${esc(i)}</span>`).join("")}</div>
+    </div>`).join("")}
+    <div class="small-note">Costco: yogurt, whey, chicken, salmon, frozen berries. Trader Joe's: lentil pasta, hummus, mahi mahi. Indian grocery: dals, curry leaves, rasam powder, tamarind, hing.</div>
+  </div>`;
+
+  return `
+  <div class="muted" style="font-size:13px;line-height:1.5">A 7-day rotation around 1,350 kcal and 120–130g protein, mixing your pasta-and-muffin favorites with South Indian nights. Tap any meal for its recipe.</div>
+  ${daysHtml}
+  <button class="btn-grocery" onclick="toggleGrocery()"><span>Weekly grocery run</span><span class="chev ${groceryOpen?'open':''}">▾</span></button>
+  ${groceryHtml}`;
+}
+
+function renderMove() {
+  const todayName = new Date().toLocaleDateString(undefined,{weekday:"short"});
+  const pct = Math.min(day.steps/profile.steps,1)*100;
+  return `
+  <div class="card" style="border-radius:20px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span style="font-size:18px">🎯</span>
+      <span class="serif" style="font-size:18px;font-weight:600">Step goal</span>
+    </div>
+    <div class="muted" style="font-size:13px;margin-bottom:12px">${day.steps.toLocaleString()} / ${profile.steps.toLocaleString()} — walking is your quiet fat-burner. Shadow approves.</div>
+    <div class="counter-track" style="height:8px"><div class="counter-fill" style="height:8px;width:${pct}%;background:var(--dusk)"></div></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      ${[1000,2000,5000].map(n => `<button class="btn-add" onclick="bumpSteps(${n})">+${n.toLocaleString()}</button>`).join("")}
+    </div>
+  </div>
+  <div class="muted" style="text-transform:uppercase;letter-spacing:1px;margin-top:4px">This week's training — tap a day for full details</div>
+  ${WORKOUTS.map(w => workoutHtml(w, w.day === todayName, openWorkout === w.day)).join("")}`;
+}
+
+function workoutHtml(w, isToday, isOpen) {
+  const body = !isOpen ? "" : `
+    <div class="wk-why"><b>Why this matters:</b> ${esc(w.why)}</div>
+    <div class="wk-warm"><b>Warm-up:</b> ${esc(w.warmup)}</div>
+    ${w.ex.map(e => `
+    <div class="ex">
+      <div class="ex-head"><span class="ex-name">${esc(e.name)}</span><span class="ex-sets">${esc(e.sets)}</span></div>
+      <div class="ex-cue">${esc(e.cue)}</div>
+      ${e.q ? `<a class="ex-vid" href="${yt(e.q)}" target="_blank" rel="noopener noreferrer">▶ Watch form video</a>` : ""}
+    </div>`).join("")}
+    <div class="wk-tip">Rest 60–90 sec between sets. When the last 2 reps stop feeling hard, go up in weight — that's progression.</div>
+    ${isToday ? `<button class="btn-done ${day.workoutDone?'done':''}" onclick="toggleWorkout()">${day.workoutDone ? "✓ Done — you showed up ✦" : "Mark complete"}</button>` : ""}`;
+  return `
+  <div class="wk ${isToday?'today':''}">
+    <div onclick="toggleDay('${w.day}')" style="cursor:pointer">
+      <div class="wk-top">
+        <span class="wk-day">${w.day}${isToday ? " · today" : ""}</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="wk-tag">${w.tag}</span>
+          <span class="chev ${isOpen?'open':''}">▾</span>
+        </span>
+      </div>
+      <div class="wk-title">${esc(w.title)}</div>
+      <div class="wk-time">${esc(w.time)}</div>
+    </div>
+    ${body}
+  </div>`;
+}
+
+function renderProgress() {
+  const cur = weights.length ? weights[weights.length-1].weight : profile.startWeight;
+  const lost = profile.startWeight - cur;
+  let weekRate = null;
+  if (weights.length >= 2) {
+    const f = weights[0], l = weights[weights.length-1];
+    const days = (new Date(l.date) - new Date(f.date)) / 86400000;
+    if (days >= 1) weekRate = ((f.weight - l.weight) / days) * 7;
+  }
+  return `
+  <div class="stat-row">
+    <div class="stat"><div class="lbl">📉 Lost so far</div><div class="val">${lost>0?lost.toFixed(1):0} lb</div><div class="sb">${cur} lb now</div></div>
+    <div class="stat"><div class="lbl">🎯 To goal</div><div class="val">${Math.max(cur-profile.goalWeight,0).toFixed(0)} lb</div><div class="sb">${profile.goalWeight} lb target</div></div>
+    <div class="stat"><div class="lbl">🔥 Weekly</div><div class="val">${weekRate!==null?weekRate.toFixed(1):"—"}</div><div class="sb">lb / week</div></div>
+  </div>
+  <div class="card">
+    <h3 class="serif" style="margin-bottom:4px">Weight trend</h3>
+    <div class="muted" style="margin-bottom:14px">Every dot is a weigh-in. The dashed line is ${profile.goalWeight} lb.</div>
+    ${chartSvg()}
+    ${weights.length ? `<button class="undo" onclick="undoWeight()">Undo last weigh-in</button>` : ""}
+  </div>
+  <div class="tip-box">
+    <div class="t">Reading your trend</div>
+    <div class="b">Aim for <b>0.8–1.3 lb per week</b>. Faster than ~1.5 lb/week risks muscle and energy. Stalled 2–3 weeks while consistent? That's the cue for a planned 1-week diet break at maintenance — not cutting lower. Your protein and lifting are what make this weight loss look like a glow-up instead of a shrink-down.</div>
+  </div>`;
+}
+
+function chartSvg() {
+  const W = 480, H = 220, padL = 38, padR = 14, padT = 14, padB = 26;
+  const data = weights.length ? weights : [{date: DATE, weight: profile.startWeight}];
+  const yMin = profile.goalWeight - 4, yMax = Math.max(profile.startWeight + 2, ...data.map(d=>d.weight)) ;
+  const x = i => data.length === 1 ? (padL + (W-padL-padR)/2) : padL + (W-padL-padR) * i / (data.length-1);
+  const y = v => padT + (H-padT-padB) * (1 - (v - yMin) / (yMax - yMin));
+  const pts = data.map((d,i)=>`${x(i)},${y(d.weight)}`).join(" ");
+  const area = `${padL},${H-padB} ${pts} ${x(data.length-1)},${H-padB}`;
+  const goalY = y(profile.goalWeight);
+  const labels = data.map((d,i)=> (data.length<=8 || i%Math.ceil(data.length/8)===0 || i===data.length-1)
+    ? `<text x="${x(i)}" y="${H-8}" font-size="10" fill="var(--sub)" text-anchor="middle">${d.date.slice(5)}</text>` : "").join("");
+  return `
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--lav)" stop-opacity="0.4"/><stop offset="100%" stop-color="var(--lav)" stop-opacity="0"/>
+    </linearGradient></defs>
+    <text x="4" y="${y(yMax)+4}" font-size="10" fill="var(--sub)">${Math.round(yMax)}</text>
+    <text x="4" y="${y(yMin)+4}" font-size="10" fill="var(--sub)">${Math.round(yMin)}</text>
+    <line x1="${padL}" y1="${goalY}" x2="${W-padR}" y2="${goalY}" stroke="var(--rose)" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <text x="${W-padR}" y="${goalY-5}" font-size="10" fill="var(--rose)" text-anchor="end">goal ${profile.goalWeight}</text>
+    ${weights.length ? `<polygon points="${area}" fill="url(#wg)"/>` : ""}
+    <polyline points="${pts}" fill="none" stroke="var(--plum)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${data.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.weight)}" r="3.5" fill="var(--plum)"/>`).join("")}
+    ${labels}
+  </svg>`;
+}
+
+/* ================= recipe sheet ================= */
+function openRecipeById(id) {
+  const m = MEALS.find(x => x.id === id);
+  if (!m) return;
+  const sheet = document.getElementById("sheet");
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <div class="sheet-cat" style="color:${catColor(m.cat)}">${m.cat}</div>
+        <h2 class="sheet-title serif">${flag(m.id)}${esc(m.name)}</h2>
+        <div class="sheet-meta">${m.cal} kcal · ${m.p}g protein${m.note ? " · " + esc(m.note) : ""}</div>
+      </div>
+      <button class="sheet-close" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="sec-lbl">Ingredients</div>
+    ${m.r.ing.map(i => `<div class="ing"><i style="background:${catColor(m.cat)}"></i><span>${esc(i)}</span></div>`).join("")}
+    <div class="sec-lbl">Steps</div>
+    ${m.r.steps.map((s,i) => `<div class="step"><b>${i+1}</b><span>${esc(s)}</span></div>`).join("")}
+    <button class="btn-log" onclick="logFromSheet('${m.id}')">Log this meal · ${m.cal} kcal</button>`;
+  document.getElementById("sheetBg").classList.add("open");
+}
+function closeSheet(){ document.getElementById("sheetBg").classList.remove("open"); }
+function logFromSheet(id){ quickAdd(id); closeSheet(); }
+
+/* ================= actions ================= */
+function addMealObj(m) {
+  day.meals.push({ id:m.id, cat:m.cat, name:m.name, cal:m.cal, p:m.p, uid:Date.now()+Math.floor(Math.random()*1000) });
+  saveDay(); render();
+}
+function quickAdd(id) {
+  const m = MEALS.find(x => x.id === id);
+  if (!m) return;
+  addMealObj(m);
+  if (tab === "meals") {
+    const card = document.getElementById("lib-"+id), plus = document.getElementById("plus-"+id);
+    if (card) card.classList.add("added");
+    if (plus) { plus.classList.add("added"); plus.textContent = "✓"; }
+    setTimeout(() => {
+      const c = document.getElementById("lib-"+id), p2 = document.getElementById("plus-"+id);
+      if (c) c.classList.remove("added");
+      if (p2) { p2.classList.remove("added"); p2.textContent = "+"; }
+    }, 900);
+  }
+}
+function removeMeal(uid) { day.meals = day.meals.filter(m => m.uid !== uid); saveDay(); render(); }
+function addCustom() {
+  const name = document.getElementById("cName").value.trim();
+  const cal = parseInt(document.getElementById("cCal").value);
+  const p = parseInt(document.getElementById("cP").value);
+  if (!name || isNaN(cal)) return;
+  day.meals.push({ id:"custom", cat:mealCat, name, cal, p:isNaN(p)?0:p, uid:Date.now() });
+  saveDay(); render();
+}
+function setCat(c){ mealCat = c; render(); }
+function toggleGrocery(){ groceryOpen = !groceryOpen; render(); }
+function toggleDay(d){ openWorkout = openWorkout === d ? null : d; render(); }
+function toggleWorkout(){ day.workoutDone = !day.workoutDone; saveDay(); render(); }
+function bumpSteps(n){ day.steps += n; saveDay(); render(); }
+function bumpCounter(key){
+  if (key === "steps") day.steps += 500; else day.water += 1;
+  saveDay(); render();
+}
+function editCounter(key){ editingCounter = key; render(); const i = document.getElementById("setInput-"+key); if (i) i.focus(); }
+function setCounter(key){
+  const i = document.getElementById("setInput-"+key);
+  const v = parseInt(i && i.value);
+  if (!isNaN(v) && v >= 0) { if (key === "steps") day.steps = v; else day.water = v; saveDay(); }
+  editingCounter = null; render();
+}
+function logWeight() {
+  const i = document.getElementById("weighInput");
+  const v = parseFloat(i && i.value);
+  if (!v || v < 60 || v > 400) return;
+  weights = weights.filter(w => w.date !== DATE);
+  weights.push({ date: DATE, weight: v });
+  weights.sort((a,b) => a.date.localeCompare(b.date));
+  saveWeights(); render();
+}
+function undoWeight(){ weights.pop(); saveWeights(); render(); }
+
+/* ================= nav & render ================= */
+const NAV = [
+  {id:"today",label:"Today",ico:"☀️"},
+  {id:"meals",label:"Meals",ico:"🍽"},
+  {id:"plan",label:"Plan",ico:"📅"},
+  {id:"move",label:"Move",ico:"🏋️"},
+  {id:"progress",label:"Progress",ico:"📉"},
+];
+function renderNav() {
+  document.getElementById("nav").innerHTML = NAV.map(n => `
+    <button class="${tab===n.id?'on':''}" onclick="go('${n.id}')">
+      <span class="ico">${n.ico}</span><span>${n.label}</span>
+    </button>`).join("");
+}
+function go(t){ tab = t; editingCounter = null; render(); window.scrollTo(0,0); }
+function render() {
+  renderHeader(); renderNav();
+  const views = { today: renderToday, meals: renderMeals, plan: renderPlan, move: renderMove, progress: renderProgress };
+  document.getElementById("main").innerHTML = views[tab]();
+}
+
+document.getElementById("sheetBg").addEventListener("click", (e) => { if (e.target.id === "sheetBg") closeSheet(); });
+render();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+</script>
+</body>
+</html>

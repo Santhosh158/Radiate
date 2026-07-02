@@ -1,0 +1,15 @@
+{
+  "name": "Radiate — stronger, lighter, brighter",
+  "short_name": "Radiate",
+  "description": "Your 150→115 journey: meals, recipes, workouts, steps, water, and weight — all in one calm place.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3FA",
+  "theme_color": "#6D4E8C",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
